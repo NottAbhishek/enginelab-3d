@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EngineLab 3D – Explore Car Engines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo"><span class="gear">⚙</span> Engine<b>Lab</b> 3D</div>
+  <div class="top-r"><button class="btn" id="btnCompare">Compare all</button></div>
+</header>
+<main class="app">
+  <aside id="list" class="side">
+    <div class="filters" id="filters"></div>
+    <div id="cards" class="cards"></div>
+  </aside>
+  <section class="stage">
+    <div class="wrap" id="wrap">
+      <canvas id="c"></canvas>
+      <div class="hud-title"><h1 id="hName">Engine</h1><p id="hTag"></p></div>
+      <div class="hud-hint" id="hHint">Drag to rotate · scroll/pinch to zoom · click any part</div>
+      <div class="hud-sel" id="hSel" hidden></div>
+      <div class="tip" id="tip" hidden></div>
+      <div class="nothree" id="nothree" hidden>3D library could not load. Please check your connection and reload.</div>
+    </div>
+    <div class="toolbar">
+      <div class="row">
+        <button class="btn pri" id="bRun">▶ Run</button>
+        <button class="btn" id="bSlow">🐢 Slow-mo</button>
+        <label class="sl">RPM <b id="vRpm">1500</b><input type="range" id="sRpm" min="600" max="7000" step="100" value="1500"></label>
+        <label class="sl">Crank angle <b id="vAng">0°</b><input type="range" id="sAng" min="0" max="720" step="1" value="0"></label>
+      </div>
+      <div class="row">
+        <label class="sl">Explode <b id="vEx">0%</b><input type="range" id="sEx" min="0" max="100" value="0"></label>
+        <label class="sl">X-ray <b id="vXr">60%</b><input type="range" id="sXr" min="0" max="100" value="60"></label>
+        <button class="btn tg" id="bAuto">↻ Auto-rotate</button>
+        <button class="btn tg" id="bIso">◎ Isolate</button>
+        <button class="btn tg" id="bSnd">🔈 Sound</button>
+        <button class="btn" id="bReset">⟲ View</button>
+      </div>
+    </div>
+  </section>
+  <aside class="side panel">
+    <nav class="tabs" id="tabs">
+      <button data-t="part" class="on">Parts</button>
+      <button data-t="build">Build it</button>
+      <button data-t="specs">Specs</button>
+      <button data-t="play">Play</button>
+    </nav>
+    <div id="tab-part" class="tab"></div>
+    <div id="tab-build" class="tab" hidden></div>
+    <div id="tab-specs" class="tab" hidden></div>
+    <div id="tab-play" class="tab" hidden></div>
+  </aside>
+</main>
+<div class="modal" id="modal" hidden><div class="mbox"><button class="btn x" id="mClose">✕</button><h2>Compare all engines</h2><div class="tw" id="cmp"></div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="builders2.js"></script>
+<script src="app.js"></script>
+<script src="app2.js"></script>
+</body>
+</html>
